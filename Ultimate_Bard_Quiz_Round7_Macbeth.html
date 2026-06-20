@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ultimate Bard Quiz - Round 7: Macbeth</title>
+<style>
+body{font-family:Georgia,serif;background:#f7f1e3;max-width:900px;margin:auto;padding:15px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+button{width:100%;padding:14px;margin:6px 0;border-radius:8px}
+.correct{background:#d4edda}.wrong{background:#f8d7da}.hide{display:none}
+.progress{height:16px;background:#ddd;border-radius:8px;overflow:hidden}
+.bar{height:100%;background:#6b1d2f;width:0}
+.note{background:#fff8e1;padding:12px;border-left:5px solid #6b1d2f;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🎭 Round 7 – Macbeth Specialist Round</h1>
+<div class="progress"><div id="bar" class="bar"></div></div>
+<div id="q"></div>
+<div id="opts"></div>
+<div id="exp" class="note hide"></div>
+<button id="next" class="hide">Next Question</button>
+</div>
+
+<script>
+const qs=[
+{q:"Who is the King of Scotland at the beginning of Macbeth?",o:["Macbeth","Malcolm","Duncan","Banquo"],c:2,e:"Macbeth (c.1606). King Duncan is the rightful ruler whose murder begins Macbeth's descent into tyranny. Themes: kingship and betrayal."},
+{q:"Which character receives the prophecy that his descendants will be kings?",o:["Macbeth","Banquo","Macduff","Malcolm"],c:1,e:"Banquo is told that although he will not be king, his descendants will inherit the throne."},
+{q:"Who kills Macbeth?",o:["Macduff","Malcolm","Banquo","Fleance"],c:0,e:"Macduff kills Macbeth in the final act. He was 'from his mother's womb untimely ripped,' fulfilling the witches' prophecy."},
+{q:"Who is Duncan's eldest son?",o:["Donalbain","Malcolm","Macduff","Ross"],c:1,e:"Malcolm eventually becomes King of Scotland after Macbeth's defeat."},
+{q:"How many witches appear in Macbeth?",o:["Two","Three","Four","Five"],c:1,e:"The Three Witches, or Weird Sisters, deliver prophecies that influence Macbeth's actions."},
+{q:"What castle becomes Macbeth's stronghold?",o:["Inverness","Dunsinane","Forres","Cawdor"],c:1,e:"Dunsinane Castle is where Macbeth makes his final stand against Malcolm's forces."},
+{q:"What moving forest fulfils part of the prophecy?",o:["Sherwood","Birnam Wood","Arden","Caledon"],c:1,e:"Malcolm's soldiers carry branches from Birnam Wood, making it appear that the forest is moving toward Dunsinane."},
+{q:"What vision troubles Lady Macbeth as guilt consumes her?",o:["A ghost","A dagger","Blood on her hands","A crown"],c:2,e:"Lady Macbeth imagines bloodstains that cannot be washed away, symbolising overwhelming guilt."},
+{q:"Which famous hallucination appears before Macbeth murders Duncan?",o:["A ghost","A dagger","A crown","A raven"],c:1,e:"Macbeth sees an imaginary dagger leading him toward Duncan's chamber."},
+{q:"What central theme drives Macbeth's downfall?",o:["Love","Ambition","Friendship","Mercy"],c:1,e:"Unchecked ambition is the play's dominant theme, leading Macbeth and Lady Macbeth to ruin."}
+];
+
+let i=0,s=0;
+function show(){
+bar.style.width=((i+1)/10*100)+'%';
+q.innerHTML='<h2>Question '+(i+1)+'/10</h2><p>'+qs[i].q+'</p>';
+opts.innerHTML='';
+qs[i].o.forEach((t,n)=>{
+let b=document.createElement('button');
+b.textContent=t;
+b.onclick=()=>ans(n,b);
+opts.appendChild(b);
+});
+exp.classList.add('hide');
+next.classList.add('hide');
+}
+function ans(n,b){
+document.querySelectorAll('#opts button').forEach(x=>x.disabled=true);
+if(n===qs[i].c){s++;b.classList.add('correct');}
+else{
+b.classList.add('wrong');
+document.querySelectorAll('#opts button')[qs[i].c].classList.add('correct');
+}
+exp.innerHTML='<strong>Macbeth Notes</strong><br>'+qs[i].e;
+exp.classList.remove('hide');
+next.classList.remove('hide');
+}
+next.onclick=()=>{
+i++;
+if(i>=qs.length){
+document.body.innerHTML='<div class="card"><h1>Round 7 Complete</h1><h2>Score: '+s+'/10</h2><p>Next: Romeo and Juliet Specialist Round</p></div>';
+return;
+}
+show();
+}
+show();
+</script>
+</body>
+</html>

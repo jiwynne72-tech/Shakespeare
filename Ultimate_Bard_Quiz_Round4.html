@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ultimate Bard Quiz - Round 4</title>
+<style>
+body{font-family:Georgia,serif;background:#f7f1e3;max-width:900px;margin:auto;padding:15px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+button{width:100%;padding:14px;margin:6px 0;border-radius:8px}
+.correct{background:#d4edda}.wrong{background:#f8d7da}.hide{display:none}
+.progress{height:16px;background:#ddd;border-radius:8px;overflow:hidden}
+.bar{height:100%;background:#6b1d2f;width:0}
+.note{background:#fff8e1;padding:12px;border-left:5px solid #6b1d2f;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🎭 Round 4 – Major Characters</h1>
+<div class="progress"><div id="bar" class="bar"></div></div>
+<div id="q"></div>
+<div id="opts"></div>
+<div id="exp" class="note hide"></div>
+<button id="next" class="hide">Next Question</button>
+</div>
+
+<script>
+const qs=[
+{q:"Who is the Prince of Denmark?",o:["Hamlet","Claudius","Laertes","Horatio"],c:0,e:"Hamlet (c.1600–1601). Hamlet is Shakespeare's most famous tragic hero. Themes: revenge, mortality and corruption."},
+{q:"Who is Macbeth's ambitious wife?",o:["Gertrude","Lady Macbeth","Desdemona","Cordelia"],c:1,e:"Macbeth (c.1606). Lady Macbeth urges her husband to seize the throne. Themes: ambition, guilt and power."},
+{q:"Who manipulates Othello into jealousy?",o:["Cassio","Brabantio","Iago","Roderigo"],c:2,e:"Othello (c.1603–1604). Iago is one of Shakespeare's greatest villains, using deception to destroy Othello."},
+{q:"Who is King Lear's youngest daughter?",o:["Goneril","Regan","Cordelia","Bianca"],c:2,e:"King Lear (c.1605–1606). Cordelia remains loyal to Lear despite being disowned. Themes: loyalty and forgiveness."},
+{q:"Which character is known as the 'fat knight'?",o:["Falstaff","Prospero","Mercutio","Malvolio"],c:0,e:"Falstaff appears in Henry IV and The Merry Wives of Windsor. He is one of Shakespeare's most beloved comic characters."},
+{q:"Who is the intelligent heroine of The Merchant of Venice?",o:["Portia","Juliet","Viola","Rosalind"],c:0,e:"The Merchant of Venice (c.1596–1598). Portia disguises herself as a lawyer and defeats Shylock in court."},
+{q:"Who is the magician and former Duke of Milan?",o:["Ariel","Caliban","Prospero","Sebastian"],c:2,e:"The Tempest (c.1610–1611). Prospero uses magic to restore justice and reconcile with his enemies."},
+{q:"Who is Romeo's closest friend?",o:["Paris","Mercutio","Benvolio","Tybalt"],c:1,e:"Romeo and Juliet (c.1595). Mercutio is witty, energetic and famous for the Queen Mab speech."},
+{q:"Who becomes King of Scotland after Macbeth's downfall?",o:["Banquo","Duncan","Malcolm","Macduff"],c:2,e:"Macbeth. Malcolm, Duncan's son, restores order after Macbeth is defeated."},
+{q:"Who is Hamlet's loyal friend?",o:["Laertes","Horatio","Polonius","Rosencrantz"],c:1,e:"Horatio survives the tragedy and is entrusted with telling Hamlet's story."}
+];
+
+let i=0,s=0;
+function show(){
+bar.style.width=((i+1)/10*100)+'%';
+q.innerHTML='<h2>Question '+(i+1)+'/10</h2><p>'+qs[i].q+'</p>';
+opts.innerHTML='';
+qs[i].o.forEach((t,n)=>{
+let b=document.createElement('button');
+b.textContent=t;
+b.onclick=()=>ans(n,b);
+opts.appendChild(b);
+});
+exp.classList.add('hide');
+next.classList.add('hide');
+}
+function ans(n,b){
+document.querySelectorAll('#opts button').forEach(x=>x.disabled=true);
+if(n===qs[i].c){s++;b.classList.add('correct');}
+else{
+b.classList.add('wrong');
+document.querySelectorAll('#opts button')[qs[i].c].classList.add('correct');
+}
+exp.innerHTML='<strong>Character Notes</strong><br>'+qs[i].e;
+exp.classList.remove('hide');
+next.classList.remove('hide');
+}
+next.onclick=()=>{
+i++;
+if(i>=qs.length){
+document.body.innerHTML='<div class="card"><h1>Round 4 Complete</h1><h2>Score: '+s+'/10</h2><p>Next Round: Major Plays</p></div>';
+return;
+}
+show();
+}
+show();
+</script>
+</body>
+</html>

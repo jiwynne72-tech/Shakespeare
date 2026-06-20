@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ultimate Bard's Quiz Deluxe - Phase 1</title>
+<style>
+:root{
+--burgundy:#6b1d2f;--gold:#b8860b;--paper:#f8f3e7;--ink:#222;
+}
+body{margin:0;font-family:Georgia,serif;background:var(--paper);color:var(--ink)}
+.dark{background:#1d1d1d;color:#eee}
+.container{max-width:900px;margin:auto;padding:16px}
+.header{background:var(--burgundy);color:white;padding:20px;border-radius:12px;text-align:center}
+.card{background:white;padding:18px;border-radius:12px;margin-top:15px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.dark .card{background:#2b2b2b}
+.btn{width:100%;padding:16px;margin:8px 0;border-radius:10px;border:1px solid #ccc}
+.next{background:var(--burgundy);color:white}
+.progress{height:18px;background:#ddd;border-radius:9px;overflow:hidden}
+.bar{height:100%;width:0;background:var(--gold)}
+.badge{display:inline-block;background:var(--gold);color:white;padding:4px 10px;border-radius:20px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>🎭 Ultimate Bard's Quiz Deluxe</h1>
+<p>Phase 1 Framework</p>
+<button onclick="toggleDark()">🌙 Dark Mode</button>
+</div>
+
+<div class="card">
+<div id="status"></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<h2 id="question">Framework Loaded</h2>
+<p>This is the deluxe engine. Questions will be added in later phases.</p>
+<div id="achievements">
+<h3>Achievements</h3>
+<ul>
+<li>🏅 Stratford Apprentice</li>
+<li>🏅 Globe Veteran</li>
+<li>🏅 Bard Expert</li>
+<li>🏅 Master Scholar</li>
+<li>👑 Shakespeare Incarnate</li>
+</ul>
+</div>
+</div>
+
+<div class="card">
+<h3>Planned Features</h3>
+<ul>
+<li>15 rounds of 10 questions</li>
+<li>150 educational questions</li>
+<li>Review missed questions</li>
+<li>Certificate generation</li>
+<li>Timeline of plays</li>
+<li>Performance analytics</li>
+<li>Local score saving</li>
+</ul>
+</div>
+</div>
+
+<script>
+function toggleDark(){
+ document.body.classList.toggle('dark');
+}
+document.getElementById('status').innerHTML='<span class="badge">Phase 1 Complete</span>';
+document.getElementById('bar').style.width='7%';
+</script>
+</body>
+</html>

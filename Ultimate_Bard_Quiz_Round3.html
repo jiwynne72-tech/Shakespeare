@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ultimate Bard Quiz - Round 3</title>
+<style>
+body{font-family:Georgia,serif;background:#f7f1e3;max-width:900px;margin:auto;padding:15px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+button{width:100%;padding:14px;margin:6px 0;border-radius:8px}
+.correct{background:#d4edda}.wrong{background:#f8d7da}.hide{display:none}
+.progress{height:16px;background:#ddd;border-radius:8px;overflow:hidden}
+.bar{height:100%;background:#6b1d2f;width:0}
+.note{background:#fff8e1;padding:12px;border-left:5px solid #6b1d2f;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🎭 Round 3 – Famous Quotations</h1>
+<div class="progress"><div id="bar" class="bar"></div></div>
+<div id="q"></div>
+<div id="opts"></div>
+<div id="exp" class="note hide"></div>
+<button id="next" class="hide">Next Question</button>
+</div>
+
+<script>
+const qs=[
+{q:"'To be, or not to be' comes from which play?",o:["Macbeth","Hamlet","Othello","King Lear"],c:1,e:"Play: Hamlet (c.1600–1601). Hamlet's soliloquy reflects on life, death and suffering. Themes: mortality, indecision and human existence. Did You Know? It is one of the most quoted passages in English literature."},
+{q:"Who says 'Friends, Romans, countrymen, lend me your ears'?",o:["Brutus","Caesar","Mark Antony","Cassius"],c:2,e:"Play: Julius Caesar (c.1599). Antony uses this speech to sway the Roman crowd after Caesar's assassination. Themes: rhetoric, politics and persuasion."},
+{q:"'All the world's a stage' comes from which play?",o:["As You Like It","Hamlet","Macbeth","Twelfth Night"],c:0,e:"Play: As You Like It (c.1599). Jaques compares human life to a theatrical performance. Themes: identity, ageing and society."},
+{q:"Which play contains 'Out, damned spot!'?",o:["Macbeth","Othello","Hamlet","King Lear"],c:0,e:"Play: Macbeth (c.1606). Lady Macbeth imagines bloodstains on her hands as guilt overwhelms her. Themes: guilt, ambition and conscience."},
+{q:"Who says 'O Romeo, Romeo! wherefore art thou Romeo?'?",o:["Juliet","Rosaline","Nurse","Lady Capulet"],c:0,e:"Play: Romeo and Juliet (c.1595). Juliet is lamenting Romeo's family name, not asking where he is. Themes: love and conflict."},
+{q:"'The lady doth protest too much, methinks' is spoken by whom?",o:["Ophelia","Gertrude","Portia","Desdemona"],c:1,e:"Play: Hamlet. Queen Gertrude comments on the exaggerated promises made by a character in the play-within-the-play."},
+{q:"Which play includes 'Something wicked this way comes'?",o:["Hamlet","Macbeth","Othello","Tempest"],c:1,e:"Play: Macbeth. Spoken by the witches as Macbeth approaches. It reflects his moral corruption."},
+{q:"'The fault, dear Brutus, is not in our stars' comes from which play?",o:["Julius Caesar","Hamlet","King Lear","Othello"],c:0,e:"Play: Julius Caesar. Cassius argues that people create their own fate rather than being controlled by destiny."},
+{q:"Who says 'If music be the food of love, play on'?",o:["Orsino","Feste","Viola","Olivia"],c:0,e:"Play: Twelfth Night (c.1601–1602). Duke Orsino opens the play with this famous line about love and desire."},
+{q:"Which play contains 'What's in a name?'",o:["Romeo and Juliet","Hamlet","Macbeth","Othello"],c:0,e:"Play: Romeo and Juliet. Juliet argues that names are less important than the person behind them."}
+];
+
+let i=0,s=0;
+function show(){
+bar.style.width=((i+1)/10*100)+'%';
+q.innerHTML='<h2>Question '+(i+1)+'/10</h2><p>'+qs[i].q+'</p>';
+opts.innerHTML='';
+qs[i].o.forEach((t,n)=>{
+ let b=document.createElement('button');
+ b.textContent=t;
+ b.onclick=()=>ans(n,b);
+ opts.appendChild(b);
+});
+exp.classList.add('hide');
+next.classList.add('hide');
+}
+function ans(n,b){
+document.querySelectorAll('#opts button').forEach(x=>x.disabled=true);
+if(n===qs[i].c){s++;b.classList.add('correct');}
+else{
+ b.classList.add('wrong');
+ document.querySelectorAll('#opts button')[qs[i].c].classList.add('correct');
+}
+exp.innerHTML='<strong>Explanation</strong><br>'+qs[i].e;
+exp.classList.remove('hide');
+next.classList.remove('hide');
+}
+next.onclick=()=>{
+i++;
+if(i>=qs.length){
+document.body.innerHTML='<div class="card"><h1>Round 3 Complete</h1><h2>Score: '+s+'/10</h2><p>Next Round: Major Characters</p></div>';
+return;
+}
+show();
+}
+show();
+</script>
+</body>
+</html>

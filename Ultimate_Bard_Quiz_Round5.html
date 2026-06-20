@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ultimate Bard Quiz - Round 5</title>
+<style>
+body{font-family:Georgia,serif;background:#f7f1e3;max-width:900px;margin:auto;padding:15px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+button{width:100%;padding:14px;margin:6px 0;border-radius:8px}
+.correct{background:#d4edda}.wrong{background:#f8d7da}.hide{display:none}
+.progress{height:16px;background:#ddd;border-radius:8px;overflow:hidden}
+.bar{height:100%;background:#6b1d2f;width:0}
+.note{background:#fff8e1;padding:12px;border-left:5px solid #6b1d2f;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🎭 Round 5 – Major Plays</h1>
+<div class="progress"><div id="bar" class="bar"></div></div>
+<div id="q"></div>
+<div id="opts"></div>
+<div id="exp" class="note hide"></div>
+<button id="next" class="hide">Next Question</button>
+</div>
+
+<script>
+const qs=[
+{q:"Which play features a prince seeking revenge for his father's murder?",o:["Macbeth","Hamlet","Othello","King Lear"],c:1,e:"Hamlet (c.1600–1601). Shakespeare's most famous tragedy explores revenge, mortality, madness and corruption."},
+{q:"Which play tells the story of two star-crossed lovers in Verona?",o:["Twelfth Night","Romeo and Juliet","The Tempest","Othello"],c:1,e:"Romeo and Juliet (c.1595). Themes include love, fate, family conflict and youthful passion."},
+{q:"Which tragedy centres on destructive jealousy?",o:["King Lear","Macbeth","Othello","Julius Caesar"],c:2,e:"Othello (c.1603–1604). Iago's manipulation drives Othello into jealousy and tragedy."},
+{q:"Which play features three witches who prophesy a king's future?",o:["Hamlet","Macbeth","King Lear","The Tempest"],c:1,e:"Macbeth (c.1606). Themes: ambition, fate, guilt and power."},
+{q:"Which play tells of an ageing king who divides his kingdom among his daughters?",o:["King Lear","Henry V","Richard III","Coriolanus"],c:0,e:"King Lear (c.1605–1606). Often considered one of Shakespeare's greatest tragedies."},
+{q:"Which play is set largely on a magical island?",o:["The Tempest","Twelfth Night","Pericles","Cymbeline"],c:0,e:"The Tempest (c.1610–1611). Themes include forgiveness, justice and reconciliation."},
+{q:"Which comedy features Viola disguising herself as Cesario?",o:["Much Ado About Nothing","Twelfth Night","As You Like It","The Comedy of Errors"],c:1,e:"Twelfth Night (c.1601–1602). A comedy of mistaken identities and romantic confusion."},
+{q:"Which play includes Oberon, Titania and Puck?",o:["The Tempest","As You Like It","A Midsummer Night's Dream","Love's Labour's Lost"],c:2,e:"A Midsummer Night's Dream (c.1595). One of Shakespeare's most beloved comedies."},
+{q:"Which Roman tragedy includes the assassination of Caesar?",o:["Antony and Cleopatra","Coriolanus","Julius Caesar","Titus Andronicus"],c:2,e:"Julius Caesar (c.1599). Themes include politics, honour and persuasion."},
+{q:"Which play features the courtroom confrontation between Portia and Shylock?",o:["The Merchant of Venice","Measure for Measure","All's Well That Ends Well","The Winter's Tale"],c:0,e:"The Merchant of Venice (c.1596–1598). Themes include justice, mercy and prejudice."}
+];
+
+let i=0,s=0;
+function show(){
+bar.style.width=((i+1)/10*100)+'%';
+q.innerHTML='<h2>Question '+(i+1)+'/10</h2><p>'+qs[i].q+'</p>';
+opts.innerHTML='';
+qs[i].o.forEach((t,n)=>{
+ let b=document.createElement('button');
+ b.textContent=t;
+ b.onclick=()=>ans(n,b);
+ opts.appendChild(b);
+});
+exp.classList.add('hide');
+next.classList.add('hide');
+}
+function ans(n,b){
+document.querySelectorAll('#opts button').forEach(x=>x.disabled=true);
+if(n===qs[i].c){s++;b.classList.add('correct');}
+else{
+ b.classList.add('wrong');
+ document.querySelectorAll('#opts button')[qs[i].c].classList.add('correct');
+}
+exp.innerHTML='<strong>Play Notes</strong><br>'+qs[i].e;
+exp.classList.remove('hide');
+next.classList.remove('hide');
+}
+next.onclick=()=>{
+i++;
+if(i>=qs.length){
+document.body.innerHTML='<div class="card"><h1>Round 5 Complete</h1><h2>Score: '+s+'/10</h2><p>Foundation Section Complete (50 Questions)</p><p>Next: Hamlet Specialist Round</p></div>';
+return;
+}
+show();
+}
+show();
+</script>
+</body>
+</html>

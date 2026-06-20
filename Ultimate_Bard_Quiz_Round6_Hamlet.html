@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ultimate Bard Quiz - Round 6: Hamlet</title>
+<style>
+body{font-family:Georgia,serif;background:#f7f1e3;max-width:900px;margin:auto;padding:15px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+button{width:100%;padding:14px;margin:6px 0;border-radius:8px}
+.correct{background:#d4edda}.wrong{background:#f8d7da}.hide{display:none}
+.progress{height:16px;background:#ddd;border-radius:8px;overflow:hidden}
+.bar{height:100%;background:#6b1d2f;width:0}
+.note{background:#fff8e1;padding:12px;border-left:5px solid #6b1d2f;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🎭 Round 6 – Hamlet Specialist Round</h1>
+<div class="progress"><div id="bar" class="bar"></div></div>
+<div id="q"></div>
+<div id="opts"></div>
+<div id="exp" class="note hide"></div>
+<button id="next" class="hide">Next Question</button>
+</div>
+
+<script>
+const qs=[
+{q:"Who is Hamlet's uncle?",o:["Polonius","Claudius","Laertes","Fortinbras"],c:1,e:"Claudius is Hamlet's uncle and becomes King of Denmark after murdering Hamlet's father. Hamlet (c.1600–1601). Themes: corruption and power."},
+{q:"What is the name of Hamlet's mother?",o:["Ophelia","Gertrude","Cordelia","Desdemona"],c:1,e:"Queen Gertrude is Hamlet's mother. Her marriage to Claudius shortly after her husband's death deeply troubles Hamlet."},
+{q:"Who appears to Hamlet and reveals the murder?",o:["Yorick","Fortinbras","The Ghost","Polonius"],c:2,e:"The Ghost claims to be Hamlet's father and reveals that Claudius murdered him."},
+{q:"Who is Hamlet in love with?",o:["Gertrude","Juliet","Ophelia","Bianca"],c:2,e:"Ophelia is the daughter of Polonius. Her tragic fate mirrors the wider destruction in the play."},
+{q:"What is the name of the play Hamlet stages to test Claudius?",o:["The Mousetrap","The Murder Play","The King's Fall","Elsinore"],c:0,e:"The Mousetrap reenacts the murder described by the Ghost, provoking Claudius into revealing guilt."},
+{q:"Who is Ophelia's brother?",o:["Horatio","Claudius","Laertes","Rosencrantz"],c:2,e:"Laertes returns seeking revenge after the deaths of Polonius and Ophelia."},
+{q:"Who is Hamlet's most loyal friend?",o:["Guildenstern","Horatio","Laertes","Osric"],c:1,e:"Horatio remains loyal throughout the tragedy and survives to tell Hamlet's story."},
+{q:"Whose skull does Hamlet hold in the graveyard scene?",o:["Polonius","Yorick","Claudius","Old Hamlet"],c:1,e:"Yorick was the king's jester. The scene explores mortality and the inevitability of death."},
+{q:"Who kills Hamlet?",o:["Claudius","Laertes","Fortinbras","Polonius"],c:1,e:"Laertes wounds Hamlet with a poisoned sword during the final duel, though he later confesses the plot."},
+{q:"Who becomes ruler of Denmark at the end?",o:["Horatio","Fortinbras","Laertes","Claudius"],c:1,e:"Fortinbras, Prince of Norway, arrives after the tragedy and assumes control of Denmark."}
+];
+
+let i=0,s=0;
+function show(){
+bar.style.width=((i+1)/10*100)+'%';
+q.innerHTML='<h2>Question '+(i+1)+'/10</h2><p>'+qs[i].q+'</p>';
+opts.innerHTML='';
+qs[i].o.forEach((t,n)=>{
+let b=document.createElement('button');
+b.textContent=t;
+b.onclick=()=>ans(n,b);
+opts.appendChild(b);
+});
+exp.classList.add('hide');
+next.classList.add('hide');
+}
+function ans(n,b){
+document.querySelectorAll('#opts button').forEach(x=>x.disabled=true);
+if(n===qs[i].c){s++;b.classList.add('correct');}
+else{
+b.classList.add('wrong');
+document.querySelectorAll('#opts button')[qs[i].c].classList.add('correct');
+}
+exp.innerHTML='<strong>Hamlet Notes</strong><br>'+qs[i].e;
+exp.classList.remove('hide');
+next.classList.remove('hide');
+}
+next.onclick=()=>{
+i++;
+if(i>=qs.length){
+document.body.innerHTML='<div class="card"><h1>Round 6 Complete</h1><h2>Score: '+s+'/10</h2><p>Next: Macbeth Specialist Round</p></div>';
+return;
+}
+show();
+}
+show();
+</script>
+</body>
+</html>

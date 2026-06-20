@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ultimate Bard Quiz - Round 2</title>
+<style>
+body{font-family:Georgia,serif;background:#f7f1e3;max-width:900px;margin:auto;padding:15px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+button{width:100%;padding:14px;margin:6px 0;border-radius:8px}
+.correct{background:#d4edda}.wrong{background:#f8d7da}.hide{display:none}
+.progress{height:16px;background:#ddd;border-radius:8px;overflow:hidden}
+.bar{height:100%;background:#6b1d2f;width:0}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🎭 Round 2 – The Globe Theatre & Elizabethan Stage</h1>
+<div class="progress"><div id="bar" class="bar"></div></div>
+<div id="q"></div>
+<div id="opts"></div>
+<div id="exp" class="hide"></div>
+<button id="next" class="hide">Next Question</button>
+</div>
+<script>
+const qs=[
+{q:"What theatre is most associated with Shakespeare?",o:["The Globe","The Rose","The Swan","Blackfriars"],c:0,e:"The Globe Theatre opened in 1599 and became the principal home of Shakespeare's company. Many of his greatest plays premiered there."},
+{q:"In what year did the Globe Theatre open?",o:["1599","1603","1588","1613"],c:0,e:"The Globe opened in 1599, built using timbers from an earlier theatre simply called The Theatre."},
+{q:"What acting company did Shakespeare belong to?",o:["The King's Men","The Globe Players","Lord Chamberlain's Men","Royal Actors"],c:2,e:"Shakespeare was a member and shareholder of the Lord Chamberlain's Men, one of the most successful acting companies in England."},
+{q:"What did the company become under King James I?",o:["The King's Men","The Royal Globe","The London Players","The Tudor Men"],c:0,e:"When James I came to the throne in 1603, he became patron of the company, which was renamed The King's Men."},
+{q:"Who usually played female roles on the Elizabethan stage?",o:["Women","Boys","Nuns","Dancers"],c:1,e:"Women were not permitted to act professionally, so female characters were played by adolescent boys."},
+{q:"What happened to the Globe Theatre in 1613?",o:["Flooded","Burned down","Closed permanently","Moved"],c:1,e:"A stage cannon ignited the thatched roof during a performance of Henry VIII, causing the Globe to burn."},
+{q:"What was Blackfriars Theatre?",o:["An outdoor arena","A royal palace","An indoor theatre","A tavern"],c:2,e:"Blackfriars was an indoor theatre used by Shakespeare's company, allowing performances year-round."},
+{q:"Who were the 'groundlings'?",o:["Actors","Musicians","Standing audience members","Playwrights"],c:2,e:"Groundlings paid the lowest admission price and stood in front of the stage during performances."},
+{q:"Why were most performances held during the day?",o:["No electricity","Royal decree","Actor preference","Weather"],c:0,e:"Elizabethan theatres relied on natural daylight because electric lighting did not exist."},
+{q:"What is the First Folio's significance?",o:["It preserved many plays","It was Shakespeare's diary","It was a theatre","It contained sonnets only"],c:0,e:"Published in 1623, the First Folio preserved 36 plays. Without it, works such as Macbeth and Twelfth Night might have been lost."}
+];
+let i=0,s=0;
+function show(){
+bar.style.width=((i+1)/10*100)+'%';
+q.innerHTML='<h2>Question '+(i+1)+'/10</h2><p>'+qs[i].q+'</p>';
+opts.innerHTML='';
+qs[i].o.forEach((t,n)=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>ans(n,b);opts.appendChild(b);});
+exp.classList.add('hide');next.classList.add('hide');
+}
+function ans(n,b){
+document.querySelectorAll('#opts button').forEach(x=>x.disabled=true);
+if(n===qs[i].c){s++;b.classList.add('correct');}
+else{b.classList.add('wrong');document.querySelectorAll('#opts button')[qs[i].c].classList.add('correct');}
+exp.innerHTML='<h3>Educational Note</h3><p>'+qs[i].e+'</p>';
+exp.classList.remove('hide');next.classList.remove('hide');
+}
+next.onclick=()=>{i++;if(i>=qs.length){document.body.innerHTML='<div class="card"><h1>Round 2 Complete</h1><h2>Score: '+s+'/10</h2><p>Next: Famous Quotations</p></div>';return;}show();}
+show();
+</script>
+</body></html>

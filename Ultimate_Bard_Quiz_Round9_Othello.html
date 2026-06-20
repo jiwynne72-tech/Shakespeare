@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ultimate Bard Quiz - Round 9: Othello</title>
+<style>
+body{font-family:Georgia,serif;background:#f7f1e3;max-width:900px;margin:auto;padding:15px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+button{width:100%;padding:14px;margin:6px 0;border-radius:8px}
+.correct{background:#d4edda}.wrong{background:#f8d7da}.hide{display:none}
+.progress{height:16px;background:#ddd;border-radius:8px;overflow:hidden}
+.bar{height:100%;background:#6b1d2f;width:0}
+.note{background:#fff8e1;padding:12px;border-left:5px solid #6b1d2f;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🎭 Round 9 – Othello Specialist Round</h1>
+<div class="progress"><div id="bar" class="bar"></div></div>
+<div id="q"></div>
+<div id="opts"></div>
+<div id="exp" class="note hide"></div>
+<button id="next" class="hide">Next Question</button>
+</div>
+
+<script>
+const qs=[
+{q:"What is Othello's rank in the Venetian army?",o:["Captain","General","Admiral","Prince"],c:1,e:"Othello (c.1603–1604). Othello is a respected general whose military success contrasts with his personal vulnerability."},
+{q:"Who is Othello's wife?",o:["Emilia","Bianca","Desdemona","Portia"],c:2,e:"Desdemona secretly marries Othello. Her innocence highlights the tragedy of the play."},
+{q:"Who is the main villain of Othello?",o:["Cassio","Brabantio","Iago","Roderigo"],c:2,e:"Iago manipulates nearly every character in the play and is considered one of Shakespeare's greatest villains."},
+{q:"Who is demoted after a drunken brawl?",o:["Cassio","Roderigo","Brabantio","Montano"],c:0,e:"Cassio loses his position, allowing Iago to begin his scheme against Othello."},
+{q:"Who is Iago's wife?",o:["Bianca","Desdemona","Gertrude","Emilia"],c:3,e:"Emilia ultimately exposes Iago's lies, even though it costs her life."},
+{q:"Who is Desdemona's father?",o:["Brabantio","Cassio","Montano","Lodovico"],c:0,e:"Brabantio is outraged when Desdemona elopes with Othello."},
+{q:"What object becomes the key piece of false evidence?",o:["Ring","Letter","Handkerchief","Sword"],c:2,e:"The handkerchief given by Othello to Desdemona becomes the central symbol of trust and deception."},
+{q:"What emotion does Iago deliberately inflame in Othello?",o:["Ambition","Jealousy","Greed","Pride"],c:1,e:"Jealousy is the destructive force at the heart of the tragedy."},
+{q:"Who kills Desdemona?",o:["Iago","Cassio","Othello","Roderigo"],c:2,e:"Believing Iago's lies, Othello smothers Desdemona in one of Shakespeare's most tragic scenes."},
+{q:"How does Othello die?",o:["Execution","Battle","Poison","Suicide"],c:3,e:"After learning the truth about Desdemona's innocence, Othello takes his own life."}
+];
+
+let i=0,s=0;
+function show(){
+bar.style.width=((i+1)/10*100)+'%';
+q.innerHTML='<h2>Question '+(i+1)+'/10</h2><p>'+qs[i].q+'</p>';
+opts.innerHTML='';
+qs[i].o.forEach((t,n)=>{
+ let b=document.createElement('button');
+ b.textContent=t;
+ b.onclick=()=>ans(n,b);
+ opts.appendChild(b);
+});
+exp.classList.add('hide');
+next.classList.add('hide');
+}
+function ans(n,b){
+document.querySelectorAll('#opts button').forEach(x=>x.disabled=true);
+if(n===qs[i].c){s++;b.classList.add('correct');}
+else{
+ b.classList.add('wrong');
+ document.querySelectorAll('#opts button')[qs[i].c].classList.add('correct');
+}
+exp.innerHTML='<strong>Othello Notes</strong><br>'+qs[i].e;
+exp.classList.remove('hide');
+next.classList.remove('hide');
+}
+next.onclick=()=>{
+i++;
+if(i>=qs.length){
+document.body.innerHTML='<div class="card"><h1>Round 9 Complete</h1><h2>Score: '+s+'/10</h2><p>Next: King Lear Specialist Round</p></div>';
+return;
+}
+show();
+}
+show();
+</script>
+</body>
+</html>

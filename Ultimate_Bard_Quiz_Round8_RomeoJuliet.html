@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ultimate Bard Quiz - Round 8: Romeo and Juliet</title>
+<style>
+body{font-family:Georgia,serif;background:#f7f1e3;max-width:900px;margin:auto;padding:15px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+button{width:100%;padding:14px;margin:6px 0;border-radius:8px}
+.correct{background:#d4edda}.wrong{background:#f8d7da}.hide{display:none}
+.progress{height:16px;background:#ddd;border-radius:8px;overflow:hidden}
+.bar{height:100%;background:#6b1d2f;width:0}
+.note{background:#fff8e1;padding:12px;border-left:5px solid #6b1d2f;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🎭 Round 8 – Romeo and Juliet Specialist Round</h1>
+<div class="progress"><div id="bar" class="bar"></div></div>
+<div id="q"></div>
+<div id="opts"></div>
+<div id="exp" class="note hide"></div>
+<button id="next" class="hide">Next Question</button>
+</div>
+
+<script>
+const qs=[
+{q:"Which two families are locked in a feud?",o:["Capulets and Montagues","Yorks and Lancasters","Macbeths and Duncans","Danes and Norwegians"],c:0,e:"Romeo and Juliet (c.1595). The feud between the Capulets and Montagues drives the tragedy. Themes: conflict and reconciliation."},
+{q:"Who is Romeo's witty friend famous for the Queen Mab speech?",o:["Benvolio","Paris","Mercutio","Tybalt"],c:2,e:"Mercutio is one of Shakespeare's most memorable characters. His death marks a turning point in the play."},
+{q:"Who kills Mercutio?",o:["Romeo","Paris","Benvolio","Tybalt"],c:3,e:"Tybalt kills Mercutio during a street fight, leading Romeo to seek revenge."},
+{q:"Who is Juliet's cousin and a skilled swordsman?",o:["Mercutio","Tybalt","Paris","Friar John"],c:1,e:"Tybalt is fiercely loyal to the Capulet family and quick to anger."},
+{q:"Who secretly marries Romeo and Juliet?",o:["Friar Laurence","Benvolio","Paris","The Nurse"],c:0,e:"Friar Laurence hopes the marriage will end the feud between the two families."},
+{q:"Who serves as Juliet's confidante and companion?",o:["Lady Capulet","Rosaline","The Nurse","Cordelia"],c:2,e:"The Nurse provides comic relief and maternal support for Juliet."},
+{q:"Who is the nobleman chosen by Juliet's parents as her husband?",o:["Mercutio","Paris","Benvolio","Tybalt"],c:1,e:"Paris is a respectable suitor, but Juliet is already secretly married to Romeo."},
+{q:"In which Italian city is the play set?",o:["Venice","Milan","Florence","Verona"],c:3,e:"Verona provides the backdrop for Shakespeare's most famous love story."},
+{q:"What theme is strongly emphasized through the lovers' fate?",o:["Destiny","Politics","War","Greed"],c:0,e:"The play repeatedly refers to Romeo and Juliet as 'star-cross'd lovers', suggesting fate shapes their lives."},
+{q:"How do Romeo and Juliet ultimately die?",o:["Battle","Execution","Suicide","Poisoned by enemies"],c:2,e:"The tragic misunderstanding in the tomb leads Romeo and Juliet both to take their own lives, ending the feud."}
+];
+
+let i=0,s=0;
+function show(){
+bar.style.width=((i+1)/10*100)+'%';
+q.innerHTML='<h2>Question '+(i+1)+'/10</h2><p>'+qs[i].q+'</p>';
+opts.innerHTML='';
+qs[i].o.forEach((t,n)=>{
+ let b=document.createElement('button');
+ b.textContent=t;
+ b.onclick=()=>ans(n,b);
+ opts.appendChild(b);
+});
+exp.classList.add('hide');
+next.classList.add('hide');
+}
+function ans(n,b){
+document.querySelectorAll('#opts button').forEach(x=>x.disabled=true);
+if(n===qs[i].c){s++;b.classList.add('correct');}
+else{
+ b.classList.add('wrong');
+ document.querySelectorAll('#opts button')[qs[i].c].classList.add('correct');
+}
+exp.innerHTML='<strong>Romeo & Juliet Notes</strong><br>'+qs[i].e;
+exp.classList.remove('hide');
+next.classList.remove('hide');
+}
+next.onclick=()=>{
+i++;
+if(i>=qs.length){
+document.body.innerHTML='<div class="card"><h1>Round 8 Complete</h1><h2>Score: '+s+'/10</h2><p>Next: Othello Specialist Round</p></div>';
+return;
+}
+show();
+}
+show();
+</script>
+</body>
+</html>

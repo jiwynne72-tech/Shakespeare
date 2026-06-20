@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ultimate Bard Quiz - Round 1</title>
+<style>
+body{font-family:Georgia,serif;background:#f7f1e3;max-width:900px;margin:auto;padding:15px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+button{width:100%;padding:14px;margin:6px 0;border-radius:8px}
+.correct{background:#d4edda}.wrong{background:#f8d7da}.hide{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🎭 Ultimate Bard Quiz – Round 1: Shakespeare's Life</h1>
+<div id="q"></div>
+<div id="opts"></div>
+<div id="exp" class="hide"></div>
+<button id="next" class="hide">Next Question</button>
+</div>
+<script>
+const qs=[
+{q:"What year was Shakespeare born?",o:["1564","1558","1570","1601"],c:0,e:"Answer: 1564. Shakespeare was born in Stratford-upon-Avon. His baptism was recorded on 26 April 1564, and tradition places his birth on 23 April."},
+{q:"Where was Shakespeare born?",o:["London","Oxford","Stratford-upon-Avon","York"],c:2,e:"Stratford-upon-Avon, Warwickshire. It remained important throughout his life and is where he retired and died."},
+{q:"Who was Shakespeare's wife?",o:["Anne Hathaway","Mary Arden","Elizabeth I","Judith Shakespeare"],c:0,e:"Anne Hathaway married Shakespeare in 1582. She was eight years older than him and came from nearby Shottery."},
+{q:"What was the name of Shakespeare's only son?",o:["Hamlet","Hamnet","Henry","Richard"],c:1,e:"Hamnet Shakespeare (1585–1596) died aged eleven. Many scholars see echoes of this loss in Shakespeare's later work."},
+{q:"How many children did Shakespeare have?",o:["1","2","3","4"],c:2,e:"Three: Susanna, and the twins Hamnet and Judith."},
+{q:"What was Shakespeare's father's occupation?",o:["Teacher","Glover","Lawyer","Priest"],c:1,e:"John Shakespeare was a glover and businessman who also held civic offices in Stratford."},
+{q:"Which school did Shakespeare probably attend?",o:["King Edward VI Grammar School","Oxford","Cambridge","Eton"],c:0,e:"Although records do not survive, scholars believe he attended the local grammar school in Stratford."},
+{q:"In what year did Shakespeare die?",o:["1616","1603","1623","1599"],c:0,e:"He died in 1616, traditionally on 23 April, aged 52."},
+{q:"Where is Shakespeare buried?",o:["Westminster Abbey","St Paul's","Holy Trinity Church","The Globe"],c:2,e:"Shakespeare is buried in Holy Trinity Church, Stratford-upon-Avon."},
+{q:"What is the First Folio?",o:["A diary","A theatre","A collection of plays","A sonnet"],c:2,e:"Published in 1623, the First Folio preserved 36 plays. Without it, many masterpieces might have been lost."}
+];
+let i=0,s=0;
+function show(){
+q.innerHTML='<h2>Question '+(i+1)+'/10</h2><p>'+qs[i].q+'</p>';
+opts.innerHTML='';
+qs[i].o.forEach((t,n)=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>ans(n,b);opts.appendChild(b);});
+exp.classList.add('hide');next.classList.add('hide');
+}
+function ans(n,b){
+document.querySelectorAll('#opts button').forEach(x=>x.disabled=true);
+if(n===qs[i].c){s++;b.classList.add('correct');}else{b.classList.add('wrong');document.querySelectorAll('#opts button')[qs[i].c].classList.add('correct');}
+exp.innerHTML='<h3>Explanation</h3><p>'+qs[i].e+'</p>';
+exp.classList.remove('hide');next.classList.remove('hide');
+}
+next.onclick=()=>{i++; if(i>=qs.length){document.body.innerHTML='<div class="card"><h1>Round Complete</h1><h2>Score: '+s+'/10</h2></div>';return;} show();}
+show();
+</script>
+</body></html>

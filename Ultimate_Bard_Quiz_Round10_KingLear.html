@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ultimate Bard Quiz - Round 10: King Lear</title>
+<style>
+body{font-family:Georgia,serif;background:#f7f1e3;max-width:900px;margin:auto;padding:15px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+button{width:100%;padding:14px;margin:6px 0;border-radius:8px}
+.correct{background:#d4edda}.wrong{background:#f8d7da}.hide{display:none}
+.progress{height:16px;background:#ddd;border-radius:8px;overflow:hidden}
+.bar{height:100%;background:#6b1d2f;width:0}
+.note{background:#fff8e1;padding:12px;border-left:5px solid #6b1d2f;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🎭 Round 10 – King Lear Specialist Round</h1>
+<div class="progress"><div id="bar" class="bar"></div></div>
+<div id="q"></div>
+<div id="opts"></div>
+<div id="exp" class="note hide"></div>
+<button id="next" class="hide">Next Question</button>
+</div>
+
+<script>
+const qs=[
+{q:"Which king decides to divide his kingdom among his daughters?",o:["Duncan","Lear","Richard II","Henry V"],c:1,e:"King Lear (c.1605–1606). Lear's decision to divide his kingdom triggers the tragedy. Themes: power, family and pride."},
+{q:"Who is Lear's youngest daughter?",o:["Goneril","Regan","Cordelia","Bianca"],c:2,e:"Cordelia is the only daughter who truly loves Lear, yet she is initially disowned for refusing to flatter him."},
+{q:"Which two daughters falsely praise Lear to gain power?",o:["Cordelia and Regan","Goneril and Cordelia","Goneril and Regan","Regan and Cordelia"],c:2,e:"Goneril and Regan use exaggerated declarations of love to secure their inheritance."},
+{q:"Who serves as Lear's loyal companion and truth-teller?",o:["Kent","The Fool","Edgar","Gloucester"],c:1,e:"The Fool provides wisdom through humour and is one of the play's most insightful characters."},
+{q:"Which nobleman is blinded by Cornwall?",o:["Kent","Edgar","Gloucester","Albany"],c:2,e:"Gloucester's blinding is one of Shakespeare's most shocking scenes and reinforces the theme of insight versus blindness."},
+{q:"Who is Gloucester's legitimate son?",o:["Edmund","Edgar","Kent","Oswald"],c:1,e:"Edgar is the rightful heir who survives hardship and eventually helps restore order."},
+{q:"Who is Gloucester's illegitimate son and principal schemer?",o:["Kent","Cornwall","Albany","Edmund"],c:3,e:"Edmund manipulates his family for personal advancement and mirrors the selfishness of Goneril and Regan."},
+{q:"What condition increasingly affects Lear throughout the play?",o:["Blindness","Madness","Jealousy","Greed"],c:1,e:"Lear's descent into madness reveals both his suffering and his growing self-awareness."},
+{q:"Which recurring theme links Lear and Gloucester?",o:["Love and marriage","War and conquest","Blindness and insight","Magic and prophecy"],c:2,e:"Both men fail to see the truth until after making devastating mistakes."},
+{q:"What happens to Cordelia near the end of the play?",o:["She becomes queen","She marries Edgar","She is exiled forever","She is executed"],c:3,e:"Cordelia's death is one of the most tragic moments in Shakespeare, underscoring the play's bleak vision of suffering."}
+];
+
+let i=0,s=0;
+function show(){
+bar.style.width=((i+1)/10*100)+'%';
+q.innerHTML='<h2>Question '+(i+1)+'/10</h2><p>'+qs[i].q+'</p>';
+opts.innerHTML='';
+qs[i].o.forEach((t,n)=>{
+ let b=document.createElement('button');
+ b.textContent=t;
+ b.onclick=()=>ans(n,b);
+ opts.appendChild(b);
+});
+exp.classList.add('hide');
+next.classList.add('hide');
+}
+function ans(n,b){
+document.querySelectorAll('#opts button').forEach(x=>x.disabled=true);
+if(n===qs[i].c){s++;b.classList.add('correct');}
+else{
+ b.classList.add('wrong');
+ document.querySelectorAll('#opts button')[qs[i].c].classList.add('correct');
+}
+exp.innerHTML='<strong>King Lear Notes</strong><br>'+qs[i].e;
+exp.classList.remove('hide');
+next.classList.remove('hide');
+}
+next.onclick=()=>{
+i++;
+if(i>=qs.length){
+document.body.innerHTML='<div class="card"><h1>Round 10 Complete</h1><h2>Score: '+s+'/10</h2><p>Congratulations! You have completed the first ten rounds of the Ultimate Bard Quiz.</p><p>Next stage: Comedies, Histories, Sonnets and Scholar-Level Challenges.</p></div>';
+return;
+}
+show();
+}
+show();
+</script>
+</body>
+</html>
